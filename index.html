@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flashcard Quiz</title>
+<style>body{font:18px system-ui;max-width:420px;margin:auto;padding:20px;text-align:center}button{font:inherit;padding:10px 16px;margin:4px}#card{width:100%;min-height:180px}</style>
+<h1>Flashcard Quiz</h1><p id="info"></p><button id="card"></button>
+<p>Tap the card to flip it</p><div id="actions"><button onclick="mark(1)">I knew it</button><button onclick="mark(0)">I missed it</button></div>
+<script>
+const q=[
+["What does HTML stand for?","HyperText Markup Language"],
+["What does CSS control?","The style and layout of a page"],
+["Which keyword declares a constant in JavaScript?","const"],
+["What does DOM stand for?","Document Object Model"],
+["What does SQL stand for?","Structured Query Language"],
+["Which data structure is first in, first out?","Queue"],
+["Which data structure is last in, first out?","Stack"],
+["What is the time complexity of binary search?","O(log n)"],
+["What does OOP stand for?","Object-Oriented Programming"],
+["Which Git command saves staged changes?","git commit"]];
+let i=0,s=0,back=0;
+function show(){
+  const end=i===q.length;
+  info.textContent=end?`Final score: ${s} of ${q.length}`:`Question ${i+1} of ${q.length} | Score: ${s}`;
+  card.textContent=end?"Tap to restart":q[i][back];
+  actions.hidden=end;
+}
+function mark(point){s+=point;i++;back=0;show()}
+card.onclick=()=>{if(i===q.length)i=s=0;else back^=1;show()};
+show();
+</script>
